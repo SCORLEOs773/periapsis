@@ -33,12 +33,18 @@
             <span class="metric-value mono" id="metric-time">0.000 yr</span>
           </div>
           <div class="metric-chip">
-            <span class="metric-label">ENERGY DRIFT ΔE/E₀</span>
+            <span class="metric-label">ENERGY DRIFT ΔE/|E₀|</span>
             <span class="metric-value mono" id="metric-drift">+0.000000%</span>
           </div>
           <div class="metric-chip">
+            <span class="metric-label">EVENTS</span>
+            <span class="metric-value mono" id="metric-events">0M · 0E</span>
+          </div>
+          <div class="metric-chip">
             <span class="metric-label">REGIME</span>
-            <span class="metric-badge" id="metric-regime">STABLE</span>
+            <span class="metric-badge is-stable" id="metric-regime"
+              >STABLE</span
+            >
           </div>
         </div>
       </header>
@@ -49,10 +55,6 @@
       >
         <div class="panel-section">
           <h2 class="panel-heading">ASTROPHYSICS PRESETS</h2>
-          <p class="panel-copy">
-            Select a curated system or switch to custom builder mode in upcoming
-            steps.
-          </p>
           <div class="preset-list" id="preset-list">
             <button
               type="button"
@@ -60,27 +62,112 @@
               data-preset="co-orbital"
             >
               <span class="preset-name">Co-Orbital Cohort</span>
-              <span class="preset-meta">Horseshoe resonance</span>
+              <span class="preset-meta"
+                >Horseshoe libration along a 1.0 AU ring</span
+              >
             </button>
             <button type="button" class="preset-btn" data-preset="nu-scorpii">
               <span class="preset-name">Nu Scorpii</span>
-              <span class="preset-meta">Septuple hierarchy</span>
+              <span class="preset-meta"
+                >Hierarchical inner binary + outer companion</span
+              >
             </button>
             <button type="button" class="preset-btn" data-preset="kepler-16">
               <span class="preset-name">Kepler-16 / α Cen</span>
-              <span class="preset-meta">Binary &amp; circumbinary</span>
+              <span class="preset-meta"
+                >Circumbinary orbit around eclipsing pair</span
+              >
             </button>
             <button type="button" class="preset-btn" data-preset="three-body">
               <span class="preset-name">3-Body Choreography</span>
-              <span class="preset-meta">Lagrange &amp; Figure-8</span>
+              <span class="preset-meta"
+                >Figure-8 orbit &amp; perturbation test</span
+              >
             </button>
           </div>
+        </div>
+
+        <div class="panel-divider"></div>
+
+        <div class="panel-section">
+          <h2 class="panel-heading">TIME &amp; PERTURBATION</h2>
+          <div class="btn-row">
+            <button type="button" class="action-btn" id="btn-toggle-run">
+              Pause
+            </button>
+            <button type="button" class="action-btn" id="btn-reset">
+              Reset
+            </button>
+            <button
+              type="button"
+              class="action-btn is-accent"
+              id="btn-nudge"
+              title="Apply +0.01% velocity nudge to active/second body"
+            >
+              Nudge +0.01%
+            </button>
+          </div>
+
+          <label class="control-row">
+            <div class="control-meta">
+              <span>Speed</span>
+              <span class="mono" id="val-speed">0.50 yr/s</span>
+            </div>
+            <input
+              type="range"
+              id="slider-speed"
+              min="0.05"
+              max="15"
+              step="0.05"
+              value="0.5"
+            />
+          </label>
+
+          <label class="control-row">
+            <div class="control-meta">
+              <span>Sub-steps / tick</span>
+              <span class="mono" id="val-substeps">300</span>
+            </div>
+            <input
+              type="range"
+              id="slider-substeps"
+              min="50"
+              max="1000"
+              step="25"
+              value="300"
+            />
+          </label>
+        </div>
+
+        <div class="panel-divider"></div>
+
+        <div class="panel-section">
+          <h2 class="panel-heading">CAMERA &amp; VIEWPORT</h2>
+
+          <label class="control-row">
+            <div class="control-meta">
+              <span>Reference Frame</span>
+            </div>
+            <select id="select-frame" class="hud-select">
+              <option value="__inertial__">Inertial Barycenter</option>
+            </select>
+          </label>
+
+          <label class="toggle-row">
+            <input type="checkbox" id="toggle-log-scale" />
+            <span>Logarithmic Radial Scale</span>
+          </label>
+
+          <label class="toggle-row">
+            <input type="checkbox" id="toggle-trails" checked />
+            <span>Fading Orbital Trails</span>
+          </label>
         </div>
       </aside>
 
       <footer class="hud-bar hud-bottom">
         <span class="mono status-note" id="status-note">
-          UNITS: AU · M☉ · YR · G = 4π² · INTEGRATOR: VELOCITY VERLET
+          DRAG TO ORBIT · SCROLL TO ZOOM · RIGHT-DRAG TO PAN
         </span>
       </footer>
     </div>

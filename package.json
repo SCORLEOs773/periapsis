@@ -14,6 +14,7 @@
     "three": "^0.170.0"
   },
   "devDependencies": {
+    "@rollup/wasm-node": "^5.0.2",
     "@types/node": "^22.10.0",
     "@types/three": "^0.170.0",
     "typescript": "^5.7.2",
