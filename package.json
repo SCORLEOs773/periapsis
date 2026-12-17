@@ -1,0 +1,22 @@
+{
+  "name": "periapsis",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Scientifically grounded 3D N-body orbital simulator with symplectic integration and astrophysics presets.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/three": "^0.170.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3"
+  }
+}

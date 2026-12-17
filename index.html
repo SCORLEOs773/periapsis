@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PERIAPSIS — N-Body Orbital Laboratory</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <canvas
+        id="orbit-canvas"
+        aria-label="3D Orbital Simulation Canvas"
+      ></canvas>
+
+      <header class="hud-bar hud-top">
+        <div class="brand-block">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <div>
+            <h1 class="brand-title">PERIAPSIS</h1>
+            <p class="brand-subtitle">SYMPLECTIC N-BODY LABORATORY</p>
+          </div>
+        </div>
+
+        <div class="telemetry-strip" id="telemetry-strip">
+          <div class="metric-chip">
+            <span class="metric-label">SIM EPOCH</span>
+            <span class="metric-value mono" id="metric-time">0.000 yr</span>
+          </div>
+          <div class="metric-chip">
+            <span class="metric-label">ENERGY DRIFT ΔE/E₀</span>
+            <span class="metric-value mono" id="metric-drift">+0.000000%</span>
+          </div>
+          <div class="metric-chip">
+            <span class="metric-label">REGIME</span>
+            <span class="metric-badge" id="metric-regime">STABLE</span>
+          </div>
+        </div>
+      </header>
+
+      <aside
+        class="hud-panel hud-left"
+        aria-label="System Presets and Controls"
+      >
+        <div class="panel-section">
+          <h2 class="panel-heading">ASTROPHYSICS PRESETS</h2>
+          <p class="panel-copy">
+            Select a curated system or switch to custom builder mode in upcoming
+            steps.
+          </p>
+          <div class="preset-list" id="preset-list">
+            <button
+              type="button"
+              class="preset-btn is-active"
+              data-preset="co-orbital"
+            >
+              <span class="preset-name">Co-Orbital Cohort</span>
+              <span class="preset-meta">Horseshoe resonance</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="nu-scorpii">
+              <span class="preset-name">Nu Scorpii</span>
+              <span class="preset-meta">Septuple hierarchy</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="kepler-16">
+              <span class="preset-name">Kepler-16 / α Cen</span>
+              <span class="preset-meta">Binary &amp; circumbinary</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="three-body">
+              <span class="preset-name">3-Body Choreography</span>
+              <span class="preset-meta">Lagrange &amp; Figure-8</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <footer class="hud-bar hud-bottom">
+        <span class="mono status-note" id="status-note">
+          UNITS: AU · M☉ · YR · G = 4π² · INTEGRATOR: VELOCITY VERLET
+        </span>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/index.ts"></script>
+  </body>
+</html>
